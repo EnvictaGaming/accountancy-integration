@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect your accounting software</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="logo">LedgerLink</div>
+      <p class="tagline">Push your transactions to your accounting software</p>
+    </header>
+
+    <nav class="steps" aria-label="Setup progress">
+      <div class="step" data-step="merchant"><span>1</span> Merchant</div>
+      <div class="step" data-step="provider"><span>2</span> Provider</div>
+      <div class="step" data-step="oauth"><span>3</span> Authorise</div>
+      <div class="step" data-step="organisation" id="step-organisation"><span>4</span> Organisation</div>
+      <div class="step" data-step="configure"><span>5</span> Configure</div>
+      <div class="step" data-step="complete"><span>6</span> Done</div>
+    </nav>
+
+    <main class="card">
+      <section id="panel-merchant" class="panel active">
+        <h1>Welcome</h1>
+        <p class="lead">Enter your merchant ID to begin connecting an accounting provider.</p>
+        <label class="field">
+          <span>Merchant ID</span>
+          <input id="merchant-id" type="text" placeholder="e.g. merchant-acme-001" autocomplete="off" />
+        </label>
+        <button class="btn primary" id="btn-merchant-continue">Continue</button>
+      </section>
+
+      <section id="panel-provider" class="panel">
+        <h1>Choose your accounting software</h1>
+        <p class="lead">Select the platform you use. You will sign in and grant permission on the next step.</p>
+        <div id="provider-grid" class="provider-grid"></div>
+        <button class="btn secondary" id="btn-provider-back">Back</button>
+      </section>
+
+      <section id="panel-oauth" class="panel">
+        <h1>Authorise access</h1>
+        <p class="lead">We need your permission to send transactions to <strong id="oauth-provider-name"></strong>.</p>
+        <div id="xero-oauth-info" class="info-box hidden">
+          <p><strong>Xero:</strong> Sign in with your Xero account and approve access for your organisation.
+          We create bank transactions in Xero so you can reconcile them against your bank feed.</p>
+        </div>
+        <div class="info-box">
+          <p>You will be redirected to sign in securely. We only access what is needed to post your transactions.</p>
+        </div>
+        <p id="oauth-setup-warning" class="error hidden"></p>
+        <button class="btn primary" id="btn-oauth-start">Sign in with provider</button>
+        <button class="btn ghost" id="btn-oauth-demo">Use demo authorisation (development)</button>
+        <button class="btn secondary" id="btn-oauth-back">Back</button>
+      </section>
+
+      <section id="panel-organisation" class="panel">
+        <h1>Select Xero organisation</h1>
+        <p class="lead">Your Xero login has access to multiple organisations. Choose which company to reconcile.</p>
+        <label class="field">
+          <span>Organisation</span>
+          <select id="xero-organisation"></select>
+        </label>
+        <button class="btn primary" id="btn-organisation-continue">Continue</button>
+      </section>
+
+      <section id="panel-configure" class="panel">
+        <h1>Configure reconciliation</h1>
+        <p class="lead">Map your settlement account and nominal codes in <strong id="config-provider-name"></strong>.</p>
+        <p id="xero-config-hint" class="hint hidden">Line item accounts must be different from the bank account (Xero requirement).</p>
+        <label class="field">
+          <span>Bank account (reconcile here)</span>
+          <select id="bank-account"></select>
+        </label>
+        <label class="field">
+          <span>Sales / revenue account code</span>
+          <input id="sales-account" list="sales-codes" placeholder="e.g. 200" />
+          <datalist id="sales-codes"></datalist>
+        </label>
+        <label class="field">
+          <span>Fees / refunds account code</span>
+          <input id="fees-account" list="fees-codes" placeholder="e.g. 404" />
+          <datalist id="fees-codes"></datalist>
+        </label>
+        <button class="btn primary" id="btn-config-save">Save and activate</button>
+      </section>
+
+      <section id="panel-complete" class="panel">
+        <h1>You are connected</h1>
+        <p class="lead">Transactions from the last 24 hours are posted to Xero as bank transactions for reconciliation.</p>
+        <div id="sync-result" class="sync-result hidden"></div>
+        <button class="btn primary" id="btn-sync-now">Push last 24 hours now</button>
+        <p class="hint">Scheduled sync runs every 15 minutes for active connections.</p>
+      </section>
+    </main>
+
+    <p id="error" class="error hidden" role="alert"></p>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
